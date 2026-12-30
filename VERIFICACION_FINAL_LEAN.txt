@@ -1,0 +1,28 @@
+VERIFICACIÓN FORMAL FINAL EN LEAN 4.36.0 — TEOREMA #982 DE MILO (f1_15)
+=========================================================================
+Fecha local (Honda, Tolima): 2026-12-29
+Toolchain: leanprover/lean4:v4.36.0 (núcleo puro sin Mathlib)
+Fuente original: FORMAL_N3/CierreAislado6M_8_55.lean (línea 219)
+Compilación en serie: LEAN_NUM_THREADS=1, -j 1, LEAN_ACTIVOS=0
+
+Resultados de compilación:
+- Teorema982F115.lean            -> EXIT_CODE_1 = 0
+- Teorema982F115Verificado.lean  -> EXIT_CODE_2 = 0
+- Conteo de `sorry`: 0
+- Conteo de `sorryAx`: 0
+- Uso de `native_decide`: 0
+
+Auditoría `#print axioms`:
+- 'MILO.Teorema982.teorema_982_f1_15' does not depend on any axioms
+- 'MILO.Teorema982.motor1_bloque_j_150_159' depends on axioms: [propext, Quot.sound]
+- 'MILO.Teorema982.motor2_pasaQR6M_sound' depends on axioms: [propext]
+- 'MILO.Teorema982.motor3_no_vacuidad_bloque_150_159' does not depend on any axioms
+- 'MILO.Teorema982.motor4_testigo_sobreviviente_y_mod289' does not depend on any axioms
+- 'MILO.Teorema982.teorema_maestro_982' depends on axioms: [propext, Quot.sound]
+
+Auditoría independiente SymPy:
+- 10 valores j ∈ [150, 159], g(j) ∈ [87061, 92641], todos impares y coprimos con 17
+- 2071 candidatos válidos K = r0 + 289*q con 9*K^2 ≤ g^2
+- 2070 eliminados por la criba cuadrática pasaQR6M
+- 1 único sobreviviente QR (j=152, g=88273, c=228, q=68, K=19936, L1^2=4215125665, N_*=15960449 > 6034536)
+- 0 soluciones coprimas en 1 ≤ N_* ≤ 6034536 (SYMPY_ALL_OK)

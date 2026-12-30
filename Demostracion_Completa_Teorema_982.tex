@@ -1,0 +1,217 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on completa del Teorema \#982 de MILO (\texttt{f1\_15})}\\[0.5em]
+{\large Exclusi\'on exacta del bloque $j \in [150, 159]$ de la F\'ormula 1 en la franja aislada $N_* \le 6{,}034{,}536$}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad --- \quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento expone la demostraci\'on autocontenida, paso a paso y sin omisiones, del Teorema \#982 del \'Indice Maestro de MILO (\texttt{f1\_15}), procedente de la Secci\'on 8.55 (\path{FORMAL_N3/CierreAislado6M_8_55.lean}, l\'inea 219) dentro de la investigaci\'on sobre cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \Z_{>0}$), distintos y primitivos con las ocho sumas m\'agicas iguales.
+
+En el Nivel 3 ($N_3$, centros con tres factores primos congruentes con $1 \pmod 4$), la rama del sector $17 \mid m_G$ con $N_*$ no residuo cuadr\'atico m\'odulo $17$ queda aislada en $k_1 = t = m_0 = 1$ para toda la franja $1 \le N_* \le 6{,}034{,}536$ (Secci\'on 8.53). Bajo estas condiciones, todo valor entero positivo $|g|$ que participa en la representaci\'on $g^2 = 289^2 z^2 + \tilde{u}^2$ con $g$ impar, $17 \nmid g$ y $g^2 \le 2601 N_*$ pertenece a la F\'ormula 1 ($g(j) = (83{,}521 + (2j+1)^2)/2$, $0 \le j < 204$) o a la F\'ormula 2 ($g(j) = 83{,}521 + 4j^2$, $1 \le j \le 102$).
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#982 (\texttt{f1\_15}).}
+Sean las funciones computables de la Secci\'on 8.55:
+\begin{itemize}
+\item \texttt{esNoResiduo17}$(n)$: verdadera si $n \bmod 17 \in \{3, 5, 6, 7, 10, 11, 12, 14\}$;
+\item \texttt{pasaFiltrosN854}$(n)$: verdadera si $n \equiv 1 \pmod 8$, \texttt{esNoResiduo17}$(n)$ y $(3 \nmid n \lor 9 \mid n)$;
+\item \texttt{pasaQR6M}$(x)$: conjunci\'on de los quince predicados de residuo cuadr\'atico m\'odulo $\mathcal{M} = \{16, 9, 5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 47, 53\}$;
+\item \texttt{parLibre6M}$(g, g^2, r_0, q)$: verdadera cuando el candidato $K = r_0 + 289q$ no produce soluci\'on coprima en $1 \le N_* \le 6{,}034{,}536$;
+\item \texttt{raizLibre6M}$(g, g^2, c)$: verifica \texttt{parLibre6M}$(g, g^2, (cg)\bmod 289, q)$ para todo $0 \le q < 150$;
+\item \texttt{gLibre6M}$(g)$: verdadera si $17 \mid g$, $2 \mid g$, $g > 125{,}282$, o bien $\mathrm{raizLibre6M}(g, g^2, 61) \land \mathrm{raizLibre6M}(g, g^2, 228)$;
+\item \texttt{f1Libre}$(a, n)$: verifica \texttt{gLibre6M}$((83{,}521 + (2j+1)^2)/2)$ para todo $j \in [a, a+n-1]$.
+\end{itemize}
+Entonces:
+\begin{enumerate}
+\item \textbf{(Teorema \#982)} $\mathrm{f1Libre}(150, 10) = \mathrm{true}$.
+\item \textbf{(Motor 1)} Para todo $j \in \N$ con $150 \le j < 160$, $\mathrm{gLibre6M}((83{,}521 + (2j+1)^2)/2) = \mathrm{true}$.
+\item \textbf{(Motor 2)} Para todo $L \in \N$, $\mathrm{pasaQR6M}(L^2) = \mathrm{true}$.
+\item \textbf{(Motor 3)} Para todo $j \in \{150, \dots, 159\}$, el valor $g(j) = (83{,}521 + (2j+1)^2)/2$ es impar, no divisible por $17$, y pertenece a $[87{,}061,\, 92{,}641] \subset [1, 125{,}282]$.
+\item \textbf{(Motor 4)} Se verifican $8 \cdot 61^2 = 103 \cdot 289 + 1$, $61 + 228 = 289$ y el testigo exacto del \'unico sobreviviente de \texttt{pasaQR6M} en todo el bloque ($j = 152$, $g = 88{,}273$, $c = 228$, $r_0 = 284$, $q = 68$, $K = 19{,}936$, $L_1^2 = 4{,}215{,}125{,}665$, $N_* = 15{,}960{,}449 > 6{,}034{,}536$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+La demostraci\'on cierra incondicionalmente el bloque 15 ($150 \le j \le 159$) de la F\'ormula 1 en el punto aislado $k_1 = t = m_0 = 1$ de la franja $1 \le N_* \le 6{,}034{,}536$ del sector $17 \mid m_G$, $\left(\frac{N_*}{17}\right) = -1$. No cierra por s\'i sola los dem\'as bloques de la Secci\'on 8.55, el cierre global de $N_3$, ni el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Reducci\'on diof\'antica y progresiones m\'odulo $289$}
+
+Partimos de las identidades de normas del punto aislado $k_1 = t = m_0 = 1$:
+\[
+8K_1^2 = g^2 - 289 N_*, \qquad 8L_1^2 = 2601 N_* - g^2.
+\]
+Multiplicando la primera ecuaci\'on por $9$ y sum\'andola a la segunda resulta
+\[
+72 K_1^2 + 8 L_1^2 = 9 g^2 - 2601 N_* + 2601 N_* - g^2 = 8 g^2,
+\]
+de donde, dividiendo por $8$, se obtiene la ecuaci\'on acoplada sin $N_*$:
+\[
+9 K_1^2 + L_1^2 = g^2 \implies L_1^2 = g^2 - 9 K_1^2 \ge 0.
+\]
+Por otro lado, de $8K_1^2 = g^2 - 289 N_*$ se deduce $289 \mid (g^2 - 8K_1^2)$. Observamos la identidad aritm\'etica exacta
+\[
+8 \cdot 61^2 = 8 \cdot 3{,}721 = 29{,}768 = 103 \cdot 289 + 1.
+\]
+Por tanto,
+\[
+8(K_1 - 61g)(K_1 + 61g) = 8K_1^2 - (103 \cdot 289 + 1)g^2 = -(g^2 - 8K_1^2) - 289 \cdot 103 g^2 \equiv 0 \pmod{289}.
+\]
+Como $\gcd(8, 289) = 1$, necesariamente $289 \mid (K_1 - 61g)(K_1 + 61g)$. Si $17$ dividiera a ambos factores, entonces $17$ dividir\'ia a su diferencia $122g$; como $\gcd(17, 122) = 1$ (pues $122 = 7 \cdot 17 + 3$), esto forzar\'ia $17 \mid g$, contradiciendo $17 \nmid g$. En consecuencia, $289$ divide a exactamente uno de los dos factores:
+\[
+K_1 \equiv 61g \pmod{289} \qquad \text{o} \qquad K_1 \equiv -61g \equiv 228g \pmod{289},
+\]
+pues $61 + 228 = 289$. Tomando $K_1 \ge 0$ sin p\'erdida de generalidad, todo candidato se parametriza como $K_1 = r_0 + 289q$ con $r_0 \in \{(61g)\bmod 289,\, (228g)\bmod 289\}$ y $q \in \N$.
+
+Finalmente, para $N_* \le 6{,}034{,}536$, la condici\'on $8L_1^2 = 2601 N_* - g^2 \ge 0$ obliga a
+\[
+g^2 \le 2601 \cdot 6{,}034{,}536 = 15{,}695{,}828{,}136 < 125{,}283^2 = 15{,}695{,}830{,}089,
+\]
+luego $g \le 125{,}282$. Combinado con $9K_1^2 \le g^2$, se obtiene $K_1 \le \lfloor 125{,}282 / 3 \rfloor = 41{,}760$. Como $289 \cdot 150 = 43{,}350 > 41{,}760$, todo cociente $q \ge 150$ cumple $9(r_0 + 289q)^2 > g^2$, por lo que $0 \le q < 150$ es exhaustivo.
+
+\section{Paso 2: Correcci\'on universal de \texttt{allRange} (Motor 1)}
+
+La funci\'on recursiva \texttt{allRange} se define sobre naturales mediante
+\[
+\mathrm{allRange}(a, 0, f) = \mathrm{true}, \qquad \mathrm{allRange}(a, n+1, f) = f(a) \land \mathrm{allRange}(a+1, n, f).
+\]
+Demostramos por inducci\'on sobre $n \in \N$ que si $\mathrm{allRange}(a, n, f) = \mathrm{true}$, entonces para todo $x \in \N$ con $a \le x < a + n$ se cumple $f(x) = \mathrm{true}$:
+\begin{itemize}
+\item \emph{Caso base ($n = 0$):} las desigualdades $a \le x$ y $x < a$ son contradictorias, luego la implicaci\'on se cumple vacuamente.
+\item \emph{Paso inductivo ($n \mapsto n+1$):} de $\mathrm{allRange}(a, n+1, f) = \mathrm{true}$ se extraen $f(a) = \mathrm{true}$ y $\mathrm{allRange}(a+1, n, f) = \mathrm{true}$. Dado $x$ con $a \le x < a + n + 1$, distinguimos dos casos: si $x = a$, concluimos $f(x) = f(a) = \mathrm{true}$; si $x \ne a$, entonces $a + 1 \le x < (a+1) + n$, y la hip\'otesis inductiva entrega $f(x) = \mathrm{true}$.
+\end{itemize}
+Aplicando este lema a $a = 150$, $n = 10$ y $f(j) = \mathrm{gLibre6M}((83{,}521 + (2j+1)^2)/2)$, el Teorema \#982 ($\mathrm{f1Libre}(150, 10) = \mathrm{true}$) implica inmediatamente el Motor 1:
+\[
+\forall j \in \N,\quad 150 \le j < 160 \implies \mathrm{gLibre6M}\!\left(\frac{83{,}521 + (2j+1)^2}{2}\right) = \mathrm{true}.
+\]
+
+\section{Paso 3: Correcci\'on universal de la criba \texttt{pasaQR6M} (Motor 2)}
+
+Sea $m > 0$ un m\'odulo y $f : \N \to \mathrm{Bool}$ un predicado invariante m\'odulo $m$, es decir, $f(x) = f(x \bmod m)$ para todo $x \in \N$. Si para todo resto $r \in \{0, 1, \dots, m-1\}$ se cumple $f(r^2) = \mathrm{true}$, entonces para todo $L \in \N$ arbitrario tenemos:
+\[
+f(L^2) = f(L^2 \bmod m) = f\big(((L \bmod m) \cdot (L \bmod m)) \bmod m\big) = f\big((L \bmod m)^2\big) = \mathrm{true},
+\]
+pues $0 \le L \bmod m < m$. Aplicando este principio elemental a cada uno de los quince m\'odulos de $\mathcal{M} = \{16, 9, 5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 47, 53\}$ y verificando finitamente los restos cuadr\'aticos $r^2 \bmod m$ para $r < m$, se concluye
+\[
+\forall L \in \N, \qquad \mathrm{pasaQR6M}(L^2) = \mathrm{true}.
+\]
+En el contrarrec\'iproco, siempre que $\mathrm{pasaQR6M}(g^2 - 9K_1^2) = \mathrm{false}$, es matem\'aticamente imposible que exista $L_1 \in \N$ tal que $L_1^2 = g^2 - 9K_1^2$. Esto valida el descarte inmediato en \texttt{parLibre6M} sin recurrir a ra\'ices cuadradas enteras.
+
+\section{Paso 4: No vacuidad y aritm\'etica exacta de los diez valores $g(j)$ (Motor 3)}
+
+Para cada $j \in \{150, 151, \dots, 159\}$, el numerador $83{,}521 + (2j+1)^2$ es suma de dos impares, por lo que es par y la divisi\'on por $2$ es exacta. Como $83{,}521 = 289^2 \equiv 1 \pmod 8$ y $(2j+1)^2 \equiv 1 \pmod 8$, resulta $83{,}521 + (2j+1)^2 \equiv 2 \pmod 8$, de modo que $g(j) \equiv 1 \pmod 4$; en particular, todo $g(j)$ es impar.
+
+Adem\'as, $83{,}521 = 17^4 \equiv 0 \pmod{17}$, luego
+\[
+g(j) \equiv \frac{(2j+1)^2}{2} \equiv 9(2j+1)^2 \pmod{17}.
+\]
+Por tanto, $17 \mid g(j)$ si y solo si $17 \mid (2j+1)$. En el intervalo $j \in [150, 159]$, los valores de $2j+1$ recorren los diez impares consecutivos desde $301 = 17 \cdot 17 + 12$ hasta $319 = 17 \cdot 18 + 13$, sin cruzar ning\'un m\'ultiplo de $17$ (los m\'ultiplos impares m\'as cercanos son $289 = 17 \cdot 17$ y $323 = 17 \cdot 19$). Por consiguiente, $17 \nmid g(j)$ para los diez valores del bloque.
+
+Por \'ultimo, la funci\'on $g(j)$ es estrictamente creciente en $j \ge 0$, con extremos exactos:
+\[
+g(150) = \frac{83{,}521 + 301^2}{2} = \frac{174{,}122}{2} = 87{,}061, \qquad
+g(159) = \frac{83{,}521 + 319^2}{2} = \frac{185{,}282}{2} = 92{,}641.
+\]
+Como $92{,}641 \le 125{,}282$, ninguno de los diez valores activa la cl\'ausula de salida trivial de \texttt{gLibre6M}. La Tabla~1 resume todos los par\'ametros exactos del bloque.
+
+\begin{center}
+\tablacaption{Tabla 1: Par\'ametros aritm\'eticos exactos del bloque $j \in [150, 159]$ (F\'ormula 1).}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrr}
+\hline
+$j$ & $2j+1$ & $g(j)$ & $g\bmod 17$ & $r_{61}$ & $r_{228}$ & $K$ v\'al. & QR $= \mathrm{true}$ & Copr.\ $N_*$ \\
+\hline
+150 & 301 & 87\,061 &  4 &  57 & 232 & 201 & 0 & 0 \\
+151 & 303 & 87\,665 & 13 & 198 &  91 & 202 & 0 & 0 \\
+152 & 305 & 88\,273 &  9 &   5 & 284 & 203 & 1 & 0 \\
+153 & 307 & 88\,885 &  9 &  56 & 233 & 205 & 0 & 0 \\
+154 & 309 & 89\,501 & 13 &  62 & 227 & 207 & 0 & 0 \\
+155 & 311 & 90\,121 &  4 &  23 & 266 & 208 & 0 & 0 \\
+156 & 313 & 90\,745 & 16 & 228 &  61 & 209 & 0 & 0 \\
+157 & 315 & 91\,373 & 15 &  99 & 190 & 211 & 0 & 0 \\
+158 & 317 & 92\,005 &  1 & 214 &  75 & 212 & 0 & 0 \\
+159 & 319 & 92\,641 &  8 & 284 &   5 & 213 & 0 & 0 \\
+\hline
+\textbf{Tot.} & --- & $[87061,92641]$ & $0$ nulos & --- & --- & \textbf{2\,071} & \textbf{1} & \textbf{0} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\section{Paso 5: An\'alisis del \'unico sobreviviente de la criba cuadr\'atica (Motor 4)}
+
+Al evaluar los $2{,}071$ candidatos $K = r_0 + 289q$ con $9K^2 \le g(j)^2$ sobre los diez valores de $j \in [150, 159]$ y las dos ra\'ices $c \in \{61, 228\}$, exactamente $2{,}070$ candidatos fallan al menos uno de los quince m\'odulos de \texttt{pasaQR6M}. El \'unico candidato que supera simult\'aneamente los quince m\'odulos aparece en $j = 152$:
+\begin{align*}
+g(152) &= \frac{83{,}521 + 305^2}{2} = \frac{83{,}521 + 93{,}025}{2} = 88{,}273,\\
+r_0 &= (228 \cdot 88{,}273) \bmod 289 = 20{,}126{,}244 \bmod 289 = 284,\\
+K &= 284 + 289 \cdot 68 = 19{,}936.
+\end{align*}
+Para este par $(g, K) = (88{,}273,\, 19{,}936)$, calculamos exactamente
+\[
+g^2 = 7{,}792{,}122{,}529, \qquad 9K^2 = 3{,}576{,}996{,}864, \qquad L_1^2 = g^2 - 9K^2 = 4{,}215{,}125{,}665.
+\]
+Sus residuos m\'odulo los quince elementos de $\mathcal{M}$ son todos residuos cuadr\'aticos:
+\begin{align*}
+L_1^2 \bmod (16, 9, 5, 7, 11, 13, 19, 23) &= (1,\, 1,\, 0,\, 2,\, 3,\, 10,\, 4,\, 6),\\
+L_1^2 \bmod (29, 31, 37, 41, 43, 47, 53) &= (25,\, 20,\, 10,\, 2,\, 11,\, 37,\, 49),
+\end{align*}
+de modo que $\mathrm{pasaQR6M}(4{,}215{,}125{,}665) = \mathrm{true}$. Sin embargo, el valor correspondiente de $N_*$ es
+\[
+N_* = \frac{g^2 - 8K^2}{289} = \frac{7{,}792{,}122{,}529 - 3{,}179{,}552{,}768}{289} = \frac{4{,}612{,}569{,}761}{289} = 15{,}960{,}449.
+\]
+Este entero queda estrictamente fuera de la franja aislada porque $15{,}960{,}449 > 6{,}034{,}536$, y adicionalmente $15{,}960{,}449 \equiv 16 \equiv 4^2 \pmod{17}$ (residuo cuadr\'atico m\'odulo $17$), por lo cual $\mathrm{pasaFiltrosN854}(15{,}960{,}449) = \mathrm{false}$. As\'i, \texttt{parLibre6M} devuelve \texttt{true} tambi\'en en este caso, cerrando la totalidad de los $2{,}071$ candidatos del bloque $j \in [150, 159]$ y probando $\mathrm{f1Libre}(150, 10) = \mathrm{true}$.
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal del Teorema \#982 consta de dos m\'odulos en Lean 4.36.0 puro (sin Mathlib):
+\begin{itemize}
+\item \path{Teorema982F115.lean}: extracto puro del Teorema \#982 (\texttt{f1\_15}) con las definiciones exactas de la Secci\'on 8.55 (\texttt{esNoResiduo17}, \texttt{pasaFiltrosN854}, \texttt{esSq16}--\texttt{esSq53}, \texttt{pasaQR6M}, \texttt{allRange}, \texttt{parLibre6M}, \texttt{raizLibre6M}, \texttt{gLibre6M}, \texttt{f1Libre}).
+\item \path{Teorema982F115Verificado.lean}: importa \texttt{Teorema982F115} y certifica los cuatro motores estructurales y \texttt{teorema\_maestro\_982}, auditados con \texttt{\#print axioms}.
+\end{itemize}
+
+\begin{center}
+\tablacaption{Tabla 2: Auditor\'ia formal en Lean 4.36.0 puro (\texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, sin \texttt{native\_decide}).}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{5.5cm}p{6.2cm}p{3.4cm}}
+\hline
+Declaraci\'on Lean 4 & Rol en la demostraci\'on & Axiomas \\
+\hline
+\path{teorema_982_f1_15} & Teorema \#982 (\texttt{f1\_15}) & \texttt{0} axiomas \\
+\path{motor1_bloque_j_150_159} & Paso 2: puente \texttt{allRange\_sound} a $j \in [150,159]$ & \texttt{[propext, Quot.sound]} \\
+\path{motor2_pasaQR6M_sound} & Paso 3: correcci\'on de \texttt{pasaQR6M} sobre $L^2$ & \texttt{[propext]} \\
+\path{motor3_no_vacuidad_bloque_150_159} & Paso 4: no vacuidad de los 10 valores $g(j)$ & \texttt{0} axiomas \\
+\path{motor4_testigo_sobreviviente_y_mod289} & Paso 5: testigo $j=152$ e identidades mod $289$ & \texttt{0} axiomas \\
+\path{teorema_maestro_982} & Conjunci\'on maestra certificada & \texttt{[propext, Quot.sound]} \\
+\hline
+\end{tabular}}
+\end{center}
+
+\noindent\textbf{Cierre honesto.}
+Queda completamente demostrada y verificada en Lean 4.36.0 puro y SymPy la exclusi\'on del bloque 15 ($150 \le j \le 159$) de la F\'ormula 1 en la franja aislada $1 \le N_* \le 6{,}034{,}536$. El cierre completo de $N_3$ y la resoluci\'on del problema $9/9$ estrictamente positivo para $\omega(E) \ge 4$ permanecen abiertos fuera del alcance de este teorema individual.
+
+\end{document}

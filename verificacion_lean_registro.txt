@@ -1,0 +1,12 @@
+[2026-12-29] Compilación Lean 4.36.0 puro (LEAN_NUM_THREADS=1, -j 1)
+Comando 1: LEAN_PATH=/tmp/t982_build lean -j 1 -o /tmp/t982_build/Teorema982F115.olean Teorema982F115.lean
+EXIT_CODE_1=0
+
+Comando 2: LEAN_PATH=/tmp/t982_build lean -j 1 -o /tmp/t982_build/Teorema982F115Verificado.olean Teorema982F115Verificado.lean
+'MILO.Teorema982.teorema_982_f1_15' does not depend on any axioms
+'MILO.Teorema982.motor1_bloque_j_150_159' depends on axioms: [propext, Quot.sound]
+'MILO.Teorema982.motor2_pasaQR6M_sound' depends on axioms: [propext]
+'MILO.Teorema982.motor3_no_vacuidad_bloque_150_159' does not depend on any axioms
+'MILO.Teorema982.motor4_testigo_sobreviviente_y_mod289' does not depend on any axioms
+'MILO.Teorema982.teorema_maestro_982' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_2=0
